@@ -1,0 +1,59 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>JavaScript Loops</title>
+</head>
+<body>
+
+    <h2>Counting from 0 to 10</h2>
+    <div id="countOutput"></div>
+
+    <h2>Do While Loop</h2>
+    <div id="loopOutput"></div>
+
+    <h2>Subjects Using forEach()</h2>
+    <div id="subjectOutput"></div>
+
+    <h2>Subjects Separated by Commas</h2>
+    <div id="commaOutput"></div>
+
+    <script>
+        // Task 1: Count from 0 to 10 and display odd or even
+        for (let i = 0; i <= 10; i++) {
+            if (i % 2 === 0) {
+                document.getElementById("countOutput").innerHTML +=
+                    "Count " + i + " is even<br>";
+            } else {
+                document.getElementById("countOutput").innerHTML +=
+                    "Count " + i + " is odd<br>";
+            }
+        }
+
+        // Task 2: Ask the user for a number between 5 and 20
+        let myNum = parseInt(prompt("Enter a number between 5 and 20:"));
+        let counter = 1;
+
+        do {
+            document.getElementById("loopOutput").innerHTML +=
+                "Loop count: " + counter + "<br>";
+            counter++;
+        } while (counter <= myNum);
+
+        // Task 3: Store subjects in an array
+        let subjects = ["Accounting", "Algebra", "Programming",
+                        "Art", "Data Analytics"];
+
+        // Display array values using forEach()
+        subjects.forEach(function(subject) {
+            document.getElementById("subjectOutput").innerHTML +=
+                subject + "<br>";
+        });
+
+        // Display array values separated by commas
+        document.getElementById("commaOutput").innerHTML =
+            subjects.join(", ");
+    </script>
+
+</body>
+</html>
